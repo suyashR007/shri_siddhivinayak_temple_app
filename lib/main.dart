@@ -5,13 +5,15 @@ import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shri_siddhivinayak_temple_app/router/routers.dart';
 import 'package:shri_siddhivinayak_temple_app/services/my_supabase_service.dart';
-import 'package:shri_siddhivinayak_temple_app/utils/light_theme.dart';
+import 'package:shri_siddhivinayak_temple_app/utils/theme/light_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'router/route.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Supabase
   await Supabase.initialize(
     url: 'https://ulyzabxnafwccgfjplvy.supabase.co',
     anonKey:
@@ -19,6 +21,7 @@ Future<void> main() async {
   ).then((supabaseInstance) {
     log(supabaseInstance.toString(), name: 'Database Logs');
   });
+
   runApp(const MainApp());
 }
 
@@ -30,9 +33,15 @@ class MainApp extends StatelessWidget {
     return ResponsiveSizer(
       builder: (context, orientation, screenType) {
         return GetMaterialApp(
+          title: 'Shri Siddhivinayak Temple',
+          debugShowCheckedModeBanner: false,
+          theme: lightThemeData,
           initialRoute: AppRoutes.splash,
           getPages: AppRouteList.pages,
-          theme: lightThemeData,
+          defaultTransition: Transition.fade,
+          transitionDuration: const Duration(milliseconds: 300),
+          locale: const Locale('en', 'IN'),
+          fallbackLocale: const Locale('en', 'IN'),
         );
       },
     );

@@ -7,10 +7,12 @@ environment:
   sdk: ^3.7.2
 
 dependencies:
+  animated_text_kit: ^4.2.3
   babstrap_settings_screen:
     path: packages/babstrap_settings_screen
   flutter:
     sdk: flutter
+  flutter_animate: ^4.5.2
   get: ^4.7.2
   responsive_sizer: ^3.3.1
   supabase_flutter: ^2.9.0
@@ -26,3 +28,30 @@ flutter:
   assets:
     - assets/splash_background.png
     - assets/splash_forground.png
+    - assets/auth_background.png
+    - assets/indian_flag.png
+
+  fonts:
+    - family: TiroDevanagariMarathi
+      fonts:
+        - asset: assets/devanagari_marathi/TiroDevanagariMarathi-Regular.ttf
+          weight: 400
+        - asset: assets/devanagari_marathi/TiroDevanagariMarathi-Italic.ttf
+          weight: 400
+          style: italic
+    - family: Mukta
+      fonts:
+        - asset: assets/Mukta/Mukta-ExtraLight.ttf
+          weight: 200
+        - asset: assets/Mukta/Mukta-Light.ttf
+          weight: 300
+        - asset: assets/Mukta/Mukta-Regular.ttf
+          weight: 400
+        - asset: assets/Mukta/Mukta-Medium.ttf
+          weight: 500
+        - asset: assets/Mukta/Mukta-SemiBold.ttf
+          weight: 600
+        - asset: assets/Mukta/Mukta-Bold.ttf
+          weight: 700
+        - asset: assets/Mukta/Mukta-ExtraBold.ttf
+          weight: 800

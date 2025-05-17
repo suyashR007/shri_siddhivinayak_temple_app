@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:shri_siddhivinayak_temple_app/constants/my_colors.dart';
 
 class PrimaryTextfield extends StatefulWidget {
   final TextEditingController controller;
+  final IconData? prefixIcon;
   final String? hintText;
   final String? labelText;
   final String? errorText;
@@ -15,6 +17,7 @@ class PrimaryTextfield extends StatefulWidget {
     this.errorText,
     this.isPassword = false,
     this.isEmail = false,
+    this.prefixIcon,
   });
 
   @override
@@ -26,9 +29,50 @@ class _PrimaryTextfieldState extends State<PrimaryTextfield> {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: widget.controller,
+
+      keyboardType:
+          widget.isEmail ? TextInputType.emailAddress : TextInputType.phone,
+      obscureText: widget.isPassword,
       decoration: InputDecoration(
-        hintText: widget.hintText,
         labelText: widget.labelText,
+        fillColor: Colors.white,
+        labelStyle: TextStyle(color: Colors.black, fontWeight: FontWeight.w600),
+        hintText: widget.hintText,
+        hintStyle: TextStyle(
+          color: Colors.grey[400],
+          fontWeight: FontWeight.w400,
+        ),
+        prefixIcon:
+            widget.prefixIcon != null
+                ? Icon(widget.prefixIcon, color: MyColors.primary)
+                : null,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Colors.grey.shade300, width: 1),
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Colors.grey.shade300, width: 1),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Colors.red, width: 1),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Colors.grey.shade300, width: 1),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(
+            color: MyColors.primary, // highlight color when focused
+            width: 1.5,
+          ),
+        ),
+        errorText: widget.errorText,
+
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        contentPadding: EdgeInsets.symmetric(vertical: 18, horizontal: 12),
       ),
     );
   }
