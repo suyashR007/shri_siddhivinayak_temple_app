@@ -7,8 +7,12 @@ environment:
   sdk: ^3.7.2
 
 dependencies:
+  babstrap_settings_screen:
+    path: packages/babstrap_settings_screen
   flutter:
     sdk: flutter
+  get: ^4.7.2
+  supabase_flutter: ^2.9.0
 
 dev_dependencies:
   flutter_test:

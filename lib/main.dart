@@ -1,6 +1,22 @@
-import 'package:flutter/material.dart';
+import 'dart:developer';
 
-void main() {
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:shri_siddhivinayak_temple_app/router/routers.dart';
+import 'package:shri_siddhivinayak_temple_app/services/my_supabase_service.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'router/route.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: 'https://ulyzabxnafwccgfjplvy.supabase.co',
+    anonKey:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVseXphYnhuYWZ3Y2NnZmpwbHZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDc0Njc4ODAsImV4cCI6MjA2MzA0Mzg4MH0.uJyVO0lePxN4V7OfueiR4FOM7QgaMAcu36WPSZeDknI',
+  ).then((supabaseInstance) {
+    log(supabaseInstance.toString(), name: 'Database Logs');
+  });
   runApp(const MainApp());
 }
 
@@ -9,12 +25,9 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+    return GetMaterialApp(
+      initialRoute: AppRoutes.home,
+      getPages: AppRouteList.pages,
     );
   }
 }
