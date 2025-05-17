@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:shri_siddhivinayak_temple_app/router/routers.dart';
 import 'package:shri_siddhivinayak_temple_app/screens/app/about_app_screen.dart';
 import 'package:shri_siddhivinayak_temple_app/screens/app/privacy_policy_screen.dart';
+import 'package:shri_siddhivinayak_temple_app/screens/app/splash_screen.dart';
 import 'package:shri_siddhivinayak_temple_app/screens/app/terms_and_condition_screen.dart';
 import 'package:shri_siddhivinayak_temple_app/screens/auth/log_in_screen.dart';
 import 'package:shri_siddhivinayak_temple_app/screens/auth/otp_verification_screen.dart';
@@ -21,6 +22,7 @@ import 'package:shri_siddhivinayak_temple_app/screens/frame.dart';
 class AppRouteList {
   static final List<GetPage> pages = [
     GetPage(name: AppRoutes.home, page: () => const AppFrame()),
+    GetPage(name: AppRoutes.splash, page: () => const SplashScreen()),
     GetPage(name: AppRoutes.logIn, page: () => const LogInScreen()),
     GetPage(name: AppRoutes.signUp, page: () => const SignUpScreen()),
     GetPage(

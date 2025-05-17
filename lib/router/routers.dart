@@ -1,4 +1,5 @@
 class AppRoutes {
+  static const String splash = '/splash';
   static const String home = '/';
   static const String logIn = '/log-in';
   static const String signUp = '/sign-up';

@@ -2,8 +2,10 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shri_siddhivinayak_temple_app/router/routers.dart';
 import 'package:shri_siddhivinayak_temple_app/services/my_supabase_service.dart';
+import 'package:shri_siddhivinayak_temple_app/utils/light_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'router/route.dart';
@@ -25,9 +27,14 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      initialRoute: AppRoutes.home,
-      getPages: AppRouteList.pages,
+    return ResponsiveSizer(
+      builder: (context, orientation, screenType) {
+        return GetMaterialApp(
+          initialRoute: AppRoutes.splash,
+          getPages: AppRouteList.pages,
+          theme: lightThemeData,
+        );
+      },
     );
   }
 }
