@@ -20,7 +20,7 @@ class MyToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 80.w,
-      height: 48,
+      height: 6.h,
       decoration: BoxDecoration(
         color: Colors.grey[200],
         borderRadius: BorderRadius.circular(30),
@@ -33,7 +33,7 @@ class MyToggle extends StatelessWidget {
             curve: Curves.ease,
             child: Container(
               width: 40.w,
-              height: 48,
+              height: 6.h,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(30),

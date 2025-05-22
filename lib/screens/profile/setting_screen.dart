@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:babstrap_settings_screen/babstrap_settings_screen.dart';
 import 'package:get/get.dart';
+import 'package:shri_siddhivinayak_temple_app/constants/my_colors.dart';
 import 'package:shri_siddhivinayak_temple_app/router/routers.dart';
 
 class SettingScreen extends StatefulWidget {
@@ -59,6 +60,16 @@ class _SettingScreenState extends State<SettingScreen> {
                     backgroundColor: Colors.green,
                   ),
                   title: 'View Profile',
+                ),
+                SettingsItem(
+                  onTap: () => Get.toNamed(AppRoutes.aartiBook),
+                  icons: Icons.book,
+                  iconStyle: IconStyle(
+                    iconsColor: Colors.white,
+                    withBackground: true,
+                    backgroundColor: MyColors.primary,
+                  ),
+                  title: 'Aarti Book',
                 ),
                 SettingsItem(
                   onTap: () => Get.toNamed(AppRoutes.noticeOverview),

@@ -10,8 +10,8 @@ import 'package:shri_siddhivinayak_temple_app/widgets/buttons/primary_button.dar
 import 'package:shri_siddhivinayak_temple_app/widgets/buttons/secondary_button.dart';
 import 'package:shri_siddhivinayak_temple_app/widgets/gen/made_in_bharat_widget.dart';
 import 'package:shri_siddhivinayak_temple_app/widgets/gen/my_toggle.dart';
+import 'package:shri_siddhivinayak_temple_app/widgets/text_fields/otp_textfield.dart';
 import 'package:shri_siddhivinayak_temple_app/widgets/text_fields/primary_textfield.dart';
-import 'package:animated_text_kit/animated_text_kit.dart';
 
 class LogInScreen extends StatefulWidget {
   const LogInScreen({super.key});
@@ -49,8 +49,7 @@ class _LogInScreenState extends State<LogInScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: 6.h),
-
+                          SizedBox(height: 8.h),
                           Text(
                             controller.isLogin
                                 ? 'Welcome!'
@@ -71,6 +70,7 @@ class _LogInScreenState extends State<LogInScreen> {
                               color: Colors.white,
                               fontSize: 16.sp,
                               fontWeight: FontWeight.w200,
+                              fontFamily: FontType.mukta.fontFamily,
                             ),
                           ).animate().fadeIn(duration: 500.ms),
                         ],
@@ -80,13 +80,16 @@ class _LogInScreenState extends State<LogInScreen> {
                   SingleChildScrollView(
                     child: Column(
                       children: [
-                        SizedBox(height: 30.h),
+                        SizedBox(height: 25.h),
                         Container(
                           width: 100.w,
-                          height: 100.h,
+                          height: 80.h,
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(25),
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(25),
+                              topRight: Radius.circular(25),
+                            ),
                           ),
                           padding: EdgeInsets.all(4.w),
                           child: Column(
@@ -104,45 +107,175 @@ class _LogInScreenState extends State<LogInScreen> {
                                   hintText: 'Phone Number',
                                   labelText: 'Phone Number',
                                   prefixIcon: Icons.phone,
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Phone number is required';
+                                    }
+                                    return null;
+                                  },
                                 ).animate().fadeIn(duration: 200.ms),
 
                                 const SizedBox(height: 20),
-                                PrimaryButton(
-                                  title: 'Log In',
-                                  onPressed: () {},
-                                ).animate().fadeIn(duration: 200.ms),
-                                SizedBox(height: 2.h),
-                                SecondaryButton(
-                                  title: 'Skip for now',
-                                  onPressed: () {},
-                                ).animate().fadeIn(duration: 200.ms),
+                                if (!controller.loginOtpSent) ...[
+                                  PrimaryButton(
+                                    title: 'Log In',
+                                    onPressed:
+                                        () => controller.loginOtpSent = true,
+                                  ).animate().fadeIn(duration: 200.ms),
+                                  SizedBox(height: 2.h),
+                                  SecondaryButton(
+                                    title: 'Skip for now',
+                                    onPressed:
+                                        () => Get.offAllNamed(AppRoutes.home),
+                                  ).animate().fadeIn(duration: 200.ms),
+                                ] else ...[
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      'Please enter OTP below',
+                                      style: TextStyle(fontSize: 16.sp),
+                                    ),
+                                  ),
+                                  SizedBox(height: 1.h),
+                                  OtpTextfield(
+                                    controller: controller.otpController,
+                                    onCompleted: (value) {},
+                                  ),
+                                  SizedBox(height: 2.h),
+                                  PrimaryButton(
+                                    title: 'Verify OTP',
+                                    onPressed: () {},
+                                  ).animate().fadeIn(duration: 200.ms),
+
+                                  if (!controller.isLoginTimerExpired)
+                                    SizedBox(height: 2.h),
+                                  if (!controller.isLoginTimerExpired)
+                                    Text.rich(
+                                      TextSpan(
+                                        text: 'Request code again in ',
+                                        style: TextStyle(fontSize: 16.sp),
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                controller.isLoginTimerExpired
+                                                    ? ''
+                                                    : '${controller.loginRemainingTime} mins',
+                                            style: TextStyle(
+                                              fontSize: 16.sp,
+                                              color: MyColors.primary,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  SizedBox(height: 2.h),
+                                  if (controller.isLoginTimerExpired)
+                                    SecondaryButton(
+                                      title: 'Resend OTP',
+                                      onPressed: () {
+                                        controller.loginOtpSent = false;
+                                        controller.loginOtpSent = true;
+                                      },
+                                    ).animate().fadeIn(duration: 200.ms),
+                                ],
                               ] else ...[
-                                PrimaryTextfield(
-                                  controller: controller.firstNameController,
-                                  hintText: 'First Name',
-                                  labelText: 'First Name',
-                                  prefixIcon: Icons.person,
-                                ).animate().fadeIn(duration: 200.ms),
-                                SizedBox(height: 2.h),
-                                PrimaryTextfield(
-                                  controller: controller.phoneNumberController,
-                                  hintText: 'Last Name',
-                                  labelText: 'Last Name',
-                                  errorText: null,
-                                  prefixIcon: Icons.person,
-                                ).animate().fadeIn(duration: 200.ms),
-                                SizedBox(height: 2.h),
-                                PrimaryTextfield(
-                                  controller: controller.phoneNumberController,
-                                  hintText: 'Phone Number',
-                                  labelText: 'Phone Number',
-                                  prefixIcon: Icons.phone,
-                                ).animate().fadeIn(duration: 200.ms),
-                                SizedBox(height: 2.h),
-                                PrimaryButton(
-                                  title: 'Send OTP',
-                                  onPressed: () {},
-                                ).animate().fadeIn(duration: 200.ms),
+                                if (!controller.signUpOtpSent) ...[
+                                  PrimaryTextfield(
+                                    controller: controller.firstNameController,
+                                    hintText: 'First Name',
+                                    labelText: 'First Name',
+                                    prefixIcon: Icons.person,
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return 'First name is required';
+                                      }
+                                      return null;
+                                    },
+                                  ).animate().fadeIn(duration: 200.ms),
+                                  SizedBox(height: 2.h),
+                                  PrimaryTextfield(
+                                    controller: controller.lastNameController,
+                                    hintText: 'Last Name',
+                                    labelText: 'Last Name',
+                                    prefixIcon: Icons.person,
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return 'Last name is required';
+                                      }
+                                      return null;
+                                    },
+                                  ).animate().fadeIn(duration: 200.ms),
+                                  SizedBox(height: 2.h),
+                                  PrimaryTextfield(
+                                    controller:
+                                        controller.phoneNumberController,
+                                    hintText: 'Phone Number',
+                                    labelText: 'Phone Number',
+                                    prefixIcon: Icons.phone,
+                                  ).animate().fadeIn(duration: 200.ms),
+                                  SizedBox(height: 2.h),
+                                  PrimaryButton(
+                                    title: 'Send OTP',
+                                    onPressed:
+                                        () => controller.signUpOtpSent = true,
+                                  ).animate().fadeIn(duration: 200.ms),
+                                ] else ...[
+                                  PrimaryTextfield(
+                                    controller:
+                                        controller.phoneNumberController,
+                                    hintText: 'Phone Number',
+                                    labelText: 'Phone Number',
+                                    prefixIcon: Icons.phone,
+                                    readOnly: true,
+                                  ).animate().fadeIn(duration: 200.ms),
+                                  SizedBox(height: 2.h),
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      'Please enter OTP below',
+                                      style: TextStyle(fontSize: 16.sp),
+                                    ),
+                                  ),
+                                  SizedBox(height: 1.h),
+                                  OtpTextfield(
+                                    controller: controller.otpController,
+                                    onCompleted: (value) {},
+                                  ),
+                                  SizedBox(height: 2.h),
+                                  PrimaryButton(
+                                    title: 'Verify OTP',
+                                    onPressed: () {},
+                                  ).animate().fadeIn(duration: 200.ms),
+                                  if (!controller.isSignupTimerExpired)
+                                    SizedBox(height: 2.h),
+                                  if (!controller.isSignupTimerExpired)
+                                    Text.rich(
+                                      TextSpan(
+                                        text: 'Request code again in ',
+                                        style: TextStyle(fontSize: 16.sp),
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                controller.isSignupTimerExpired
+                                                    ? ''
+                                                    : '${controller.signupRemainingTime} mins',
+                                            style: TextStyle(
+                                              fontSize: 16.sp,
+                                              color: MyColors.primary,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  SizedBox(height: 2.h),
+                                  if (controller.isSignupTimerExpired)
+                                    SecondaryButton(
+                                      title: 'Resend OTP',
+                                      onPressed: () {
+                                        controller.signUpOtpSent = true;
+                                      },
+                                    ).animate().fadeIn(duration: 200.ms),
+                                ],
                               ],
                             ],
                           ),
@@ -154,7 +287,7 @@ class _LogInScreenState extends State<LogInScreen> {
                     child: Align(
                       alignment: Alignment.topLeft,
                       child: Padding(
-                        padding: EdgeInsets.only(left: 4.w),
+                        padding: EdgeInsets.only(left: 4.w, top: 2.h),
                         child: GestureDetector(
                           onTap: () => Get.back(),
                           child: Container(

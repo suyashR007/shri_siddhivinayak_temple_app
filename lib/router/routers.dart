@@ -18,4 +18,5 @@ class AppRoutes {
   static const String changeAartiOverview = '/change-aarti-overview';
   static const String changeAartiRequest = '/change-aarti-request';
   static const String viewAartiChangePeople = '/view-aarti-change-people';
+  static const String aartiBook = '/aarti-book';
 }

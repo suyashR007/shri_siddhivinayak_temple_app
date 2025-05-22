@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:shri_siddhivinayak_temple_app/constants/font_type.dart';
 import 'package:shri_siddhivinayak_temple_app/constants/my_colors.dart';
 
 class MyTextStyle {
   // Display Styles
   static TextStyle displayLarge = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 32.sp,
     fontWeight: FontWeight.bold,
     color: Colors.black,
@@ -13,7 +14,7 @@ class MyTextStyle {
   );
 
   static TextStyle displayMedium = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 28.sp,
     fontWeight: FontWeight.bold,
     color: Colors.black,
@@ -21,7 +22,7 @@ class MyTextStyle {
   );
 
   static TextStyle displaySmall = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 24.sp,
     fontWeight: FontWeight.bold,
     color: Colors.black,
@@ -30,7 +31,7 @@ class MyTextStyle {
 
   // Headline Styles
   static TextStyle headlineLarge = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 22.sp,
     fontWeight: FontWeight.w600,
     color: Colors.black,
@@ -38,7 +39,7 @@ class MyTextStyle {
   );
 
   static TextStyle headlineMedium = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 20.sp,
     fontWeight: FontWeight.w600,
     color: Colors.black,
@@ -46,7 +47,7 @@ class MyTextStyle {
   );
 
   static TextStyle headlineSmall = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 18.sp,
     fontWeight: FontWeight.w600,
     color: Colors.black,
@@ -55,7 +56,7 @@ class MyTextStyle {
 
   // Title Styles
   static TextStyle titleLarge = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 16.sp,
     fontWeight: FontWeight.w600,
     color: Colors.black,
@@ -63,7 +64,7 @@ class MyTextStyle {
   );
 
   static TextStyle titleMedium = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 14.sp,
     fontWeight: FontWeight.w500,
     color: Colors.black,
@@ -71,7 +72,7 @@ class MyTextStyle {
   );
 
   static TextStyle titleSmall = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 12.sp,
     fontWeight: FontWeight.w500,
     color: Colors.black,
@@ -80,7 +81,7 @@ class MyTextStyle {
 
   // Body Styles
   static TextStyle bodyLarge = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 16.sp,
     fontWeight: FontWeight.normal,
     color: Colors.black87,
@@ -88,7 +89,7 @@ class MyTextStyle {
   );
 
   static TextStyle bodyMedium = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 14.sp,
     fontWeight: FontWeight.normal,
     color: Colors.black87,
@@ -96,7 +97,7 @@ class MyTextStyle {
   );
 
   static TextStyle bodySmall = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 12.sp,
     fontWeight: FontWeight.normal,
     color: Colors.black87,
@@ -105,7 +106,7 @@ class MyTextStyle {
 
   // Label Styles
   static TextStyle labelLarge = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 14.sp,
     fontWeight: FontWeight.w500,
     color: Colors.black87,
@@ -113,7 +114,7 @@ class MyTextStyle {
   );
 
   static TextStyle labelMedium = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 12.sp,
     fontWeight: FontWeight.w500,
     color: Colors.black87,
@@ -121,7 +122,7 @@ class MyTextStyle {
   );
 
   static TextStyle labelSmall = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 10.sp,
     fontWeight: FontWeight.w500,
     color: Colors.black87,
@@ -130,7 +131,7 @@ class MyTextStyle {
 
   // Custom Styles
   static TextStyle buttonText = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 16.sp,
     fontWeight: FontWeight.w600,
     color: Colors.white,
@@ -138,7 +139,7 @@ class MyTextStyle {
   );
 
   static TextStyle inputText = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 14.sp,
     fontWeight: FontWeight.normal,
     color: Colors.black87,
@@ -146,7 +147,7 @@ class MyTextStyle {
   );
 
   static TextStyle inputLabel = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 14.sp,
     fontWeight: FontWeight.w500,
     color: Colors.black87,
@@ -154,7 +155,7 @@ class MyTextStyle {
   );
 
   static TextStyle inputHint = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 14.sp,
     fontWeight: FontWeight.normal,
     color: Colors.grey[600],
@@ -162,7 +163,7 @@ class MyTextStyle {
   );
 
   static TextStyle errorText = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 12.sp,
     fontWeight: FontWeight.normal,
     color: Colors.red,
@@ -171,7 +172,7 @@ class MyTextStyle {
 
   // Link Style
   static TextStyle link = TextStyle(
-    fontFamily: 'TiroDevanagariMarathi',
+    fontFamily: FontType.mukta.fontFamily,
     fontSize: 14.sp,
     fontWeight: FontWeight.w500,
     color: MyColors.primary,

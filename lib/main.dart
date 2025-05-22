@@ -40,8 +40,6 @@ class MainApp extends StatelessWidget {
           getPages: AppRouteList.pages,
           defaultTransition: Transition.fade,
           transitionDuration: const Duration(milliseconds: 300),
-          locale: const Locale('en', 'IN'),
-          fallbackLocale: const Locale('en', 'IN'),
         );
       },
     );
