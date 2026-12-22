@@ -1,11 +1,9 @@
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shri_siddhivinayak_temple_app/router/routers.dart';
-import 'package:shri_siddhivinayak_temple_app/services/my_supabase_service.dart';
-import 'package:shri_siddhivinayak_temple_app/utils/theme/light_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'router/route.dart';
@@ -16,6 +14,7 @@ Future<void> main() async {
   // Initialize Supabase
   await Supabase.initialize(
     url: 'https://ulyzabxnafwccgfjplvy.supabase.co',
+    // ignore: deprecated_member_use
     anonKey:
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVseXphYnhuYWZ3Y2NnZmpwbHZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDc0Njc4ODAsImV4cCI6MjA2MzA0Mzg4MH0.uJyVO0lePxN4V7OfueiR4FOM7QgaMAcu36WPSZeDknI',
   ).then((supabaseInstance) {
@@ -35,7 +34,7 @@ class MainApp extends StatelessWidget {
         return GetMaterialApp(
           title: 'Shri Siddhivinayak Temple',
           debugShowCheckedModeBanner: false,
-          theme: lightThemeData,
+          // theme: lightThemeData,
           initialRoute: AppRoutes.splash,
           getPages: AppRouteList.pages,
           defaultTransition: Transition.fade,

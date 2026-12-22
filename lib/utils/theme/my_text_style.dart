@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shri_siddhivinayak_temple_app/constants/font_type.dart';
 import 'package:shri_siddhivinayak_temple_app/constants/my_colors.dart';

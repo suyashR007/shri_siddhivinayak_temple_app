@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:get/get.dart';
@@ -19,7 +19,6 @@ class _AartiBookScreenState extends State<AartiBookScreen> {
   bool _isLoading = true;
   String? _error;
   String? _localPath;
-  PDFViewController? _pdfViewController;
   double _zoomLevel = 1.0;
   static const double _minZoom = 0.5;
   static const double _maxZoom = 3.0;
@@ -202,9 +201,7 @@ class _AartiBookScreenState extends State<AartiBookScreen> {
       pageSnap: true,
       fitPolicy: FitPolicy.WIDTH,
       preventLinkNavigation: false,
-      onViewCreated: (PDFViewController controller) {
-        _pdfViewController = controller;
-      },
+      onViewCreated: (PDFViewController controller) {},
       onError: (error) {
         log('PDF Error: ${error.toString()}');
         setState(() {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:shri_siddhivinayak_temple_app/controllers/auth/sign_up_controller.dart';
 import 'package:shri_siddhivinayak_temple_app/router/routers.dart';

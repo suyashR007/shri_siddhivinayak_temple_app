@@ -1,6 +1,6 @@
 import 'package:babstrap_settings_screen/src/icon_style.dart';
 import 'package:babstrap_settings_screen/src/settings_screen_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SettingsItem extends StatelessWidget {
   final IconData icons;

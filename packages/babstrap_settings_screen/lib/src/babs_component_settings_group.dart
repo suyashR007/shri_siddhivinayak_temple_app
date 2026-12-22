@@ -1,6 +1,6 @@
 import 'package:babstrap_settings_screen/src/babs_component_settings_item.dart';
 import 'package:babstrap_settings_screen/src/settings_screen_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// This component group the Settings items (BabsComponentSettingsItem)
 /// All one BabsComponentSettingsGroup have a title and the developper can improve the design.
@@ -23,8 +23,9 @@ class SettingsGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (this.iconItemSize != null)
+    if (iconItemSize != null) {
       SettingsScreenUtils.settingsGroupIconSize = iconItemSize;
+    }
 
     return Container(
       margin: margin ?? EdgeInsets.only(bottom: 20),

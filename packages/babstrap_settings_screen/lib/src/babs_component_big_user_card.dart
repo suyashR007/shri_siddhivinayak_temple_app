@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BigUserCard extends StatelessWidget {
   final Color? backgroundColor;
@@ -10,7 +10,8 @@ class BigUserCard extends StatelessWidget {
   final Widget? userMoreInfo;
   final ImageProvider userProfilePic;
 
-  BigUserCard({
+  const BigUserCard({
+    Key? key,
     this.backgroundColor,
     this.settingColor,
     this.cardRadius = 30,
@@ -19,7 +20,7 @@ class BigUserCard extends StatelessWidget {
     this.cardActionWidget,
     this.userMoreInfo,
     required this.userProfilePic,
-  });
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
