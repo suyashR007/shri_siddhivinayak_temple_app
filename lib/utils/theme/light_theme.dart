@@ -4,7 +4,7 @@ import 'package:shri_siddhivinayak_temple_app/constants/font_type.dart';
 import 'package:shri_siddhivinayak_temple_app/constants/my_colors.dart';
 import 'package:shri_siddhivinayak_temple_app/utils/theme/my_text_style.dart';
 
-ThemeData lightThemeData = ThemeData(
+final ThemeData lightThemeData = ThemeData(
   useMaterial3: true,
   brightness: Brightness.light,
   primaryColor: MyColors.primary,

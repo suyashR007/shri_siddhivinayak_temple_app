@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shri_siddhivinayak_temple_app/router/routers.dart';
+import 'package:shri_siddhivinayak_temple_app/utils/theme/light_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'router/route.dart';
@@ -21,6 +22,12 @@ Future<void> main() async {
     log(supabaseInstance.toString(), name: 'Database Logs');
   });
 
+  Get.addPages(AppRouteList.pages);
+  Get.config(
+    defaultTransition: Transition.fade,
+    defaultDurationTransition: const Duration(milliseconds: 300),
+  );
+
   runApp(const MainApp());
 }
 
@@ -31,14 +38,23 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveSizer(
       builder: (context, orientation, screenType) {
-        return GetMaterialApp(
+        return MaterialApp(
           title: 'Shri Siddhivinayak Temple',
           debugShowCheckedModeBanner: false,
-          // theme: lightThemeData,
+          theme: lightThemeData,
+          navigatorKey: Get.key,
+          navigatorObservers: [GetObserver(null, Get.routing)],
           initialRoute: AppRoutes.splash,
-          getPages: AppRouteList.pages,
-          defaultTransition: Transition.fade,
-          transitionDuration: const Duration(milliseconds: 300),
+          onGenerateRoute: (settings) =>
+              PageRedirect(settings: settings).page(),
+          onGenerateInitialRoutes: (name) => [
+            PageRedirect(settings: RouteSettings(name: name)).page(),
+          ],
+          builder: (context, child) {
+            // Bridge theme & localizations for legacy packages (e.g. pinput, babstrap_settings_screen).
+            // ignore: deprecated_member_use
+            return MaterialUiCompatibilityBridge(child: child!);
+          },
         );
       },
     );
